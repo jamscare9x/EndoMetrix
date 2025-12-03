@@ -1,0 +1,17 @@
+# Fichiers Python compilés
+__pycache__/
+*.py[cod]
+
+# Environnements virtuels
+venv/
+env/
+.env
+
+# Fichiers de données (on ne versionne pas les données patients réelles !)
+data/*.csv
+data/*.jpg
+data/*.png
+
+# IDE settings (VS Code, PyCharm)
+.vscode/
+.idea/
