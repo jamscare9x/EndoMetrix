@@ -5,4 +5,4 @@ streamlit
 scikit-fuzzy
 scipy
 # tensorflow  <-- On l'activera plus tard pour l'IA vision
-# opencv-python
+# opencv-pythonPillow 
