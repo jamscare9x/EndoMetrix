@@ -46,44 +46,32 @@ with tab_simu:
                 st.success(f"Pic de croissance détecté à J{int(jour_pic)} (Vitesse: {vitesse:.2f} mm/j)")
 
 # --- ONGLET 2 : ANALYSE RÉELLE (Le nouveau code) ---
+# ... (début du fichier identique)
+
+# --- DANS L'ONGLET 2 : ANALYSE RÉELLE ---
 with tab_upload:
     st.markdown("### Importation d'Échographie")
-    st.info("Chargez une image pour tester le pipeline de Vision par Ordinateur.")
+    
+    col_upload, col_result = st.columns([1, 2])
 
-    col_img, col_res = st.columns([1, 1])
-
-    # 1. Le Widget d'Upload
-    uploaded_file = st.sidebar.file_uploader("Choisir une image d'échographie", type=['png', 'jpg', 'jpeg'])
+    uploaded_file = st.sidebar.file_uploader("Choisir une image", type=['png', 'jpg', 'jpeg'])
 
     if uploaded_file is not None:
-        # 2. Affichage de l'image
-        image = Image.open(uploaded_file)
-        with col_img:
-            st.image(image, caption="Image source", use_container_width=True)
+        # Ouverture avec PIL
+        image_source = Image.open(uploaded_file)
+        
+        # Instanciation et Traitement
+        vision_model = EndoVision()
+        epaisseur, image_traitee = vision_model.predire_epaisseur(image_source)
 
-        # 3. Appel à l'IA (Module Vision)
-        with col_res:
-            st.markdown("#### 🔍 Analyse en cours...")
-            
-            # Instanciation de notre classe Vision
-            vision_model = EndoVision()
-            
-            # Prédiction (Simulée pour l'instant)
-            # On passe le nom du fichier pour simuler le traitement
-            epaisseur_predite = vision_model.predire_epaisseur(uploaded_file.name)
-            
-            # Affichage du résultat style "Dashboard Médical"
-            st.metric(label="Épaisseur Mesurée (IA)", value=f"{epaisseur_predite} mm")
-            
-            # Petite logique conditionnelle pour montrer l'interactivité
-            if epaisseur_predite < 6.0:
-                st.warning("Endomètre fin (Phase folliculaire précoce ou post-règles)")
-            elif 6.0 <= epaisseur_predite <= 12.0:
-                st.success("Endomètre optimal (Phase proliférative / Péri-ovulatoire)")
-            else:
-                st.warning("Endomètre épais (Phase sécrétoire ou Hyperplasie possible)")
+        with col_upload:
+            st.image(image_source, caption="1. Image Originale (Bruitée)", use_container_width=True)
 
-    else:
-        with col_img:
-            # Placeholder visuel quand rien n'est chargé
-            st.markdown("*En attente d'image...*")
+        with col_result:
+            # On affiche l'image traitée par OpenCV
+            st.image(image_traitee, caption="2. Image Traitée (CLAHE + Denoise)", use_container_width=True, clamp=True)
+            
+            st.markdown("---")
+            st.metric(label="Épaisseur Estimée (Simulation IA)", value=f"{epaisseur} mm")
+            
+            st.info("Notez comment le filtre CLAHE a renforcé les contrastes pour aider l'IA à voir les bords de l'endomètre.")
