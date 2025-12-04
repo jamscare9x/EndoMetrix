@@ -7,3 +7,5 @@ scipy
 # tensorflow  <-- On l'activera plus tard pour l'IA vision
 # opencv-pythonPillow 
 opencv-python 
+tensorflow 
+scikit-learn 
