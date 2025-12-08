@@ -9,3 +9,20 @@ scipy
 opencv-python 
 tensorflow 
 scikit-learn 
+streamlit-drawable-canvas 
+# Le coeur de l'app (Version stable pour le plugin Canvas)
+streamlit==1.34.0
+streamlit-drawable-canvas==0.9.3
+
+# Intelligence Artificielle (Versions stables compatibles Numpy 1.x)
+tensorflow==2.15.0
+opencv-python==4.9.0.80
+numpy==1.26.4
+
+# Outils mathématiques et données
+pandas
+matplotlib
+scipy
+scikit-learn
+scikit-fuzzy
+Pillow

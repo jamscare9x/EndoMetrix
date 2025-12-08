@@ -5,6 +5,8 @@ import tensorflow as tf
 from sklearn.model_selection import train_test_split
 from glob import glob
 
+
+
 # Import de notre architecture
 from unet_model import build_unet
 
@@ -36,7 +38,12 @@ def load_dataset(path_images, path_masks):
     """Charge les images et les masques depuis les dossiers"""
     images = sorted(glob(os.path.join(path_images, "*")))
     masks = sorted(glob(os.path.join(path_masks, "*")))
-    
+ 
+        # --- AJOUTEZ CES LIGNES POUR DÉBUGGER ---
+    print(f"🔍 DEBUG : Images trouvées dans {path_images} : {len(images)}")
+    print(f"🔍 DEBUG : Masques trouvés dans {path_masks} : {len(masks)}")
+    # ----------------------------------------
+
     X = []
     Y = []
     
